@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edite esta descrição para sua pré-sell.">
+  <title>Minha pré-sell</title>
+
+  <!-- UMAMI: substitua SEU_ID_DO_SITE pelo ID do seu site no Umami.
+       Se usar Umami próprio, substitua também o endereço do script. -->
+  <script defer src="https://cloud.umami.is/script.js"
+          data-website-id="SEU_ID_DO_SITE"></script>
+
+  <style>
+    :root {
+      --page-bg: #f4f5f7;
+      --card-bg: #ffffff;
+      --title-color: #171717;
+      --text-color: #555555;
+      --button-bg: #16a34a;
+      --button-text: #ffffff;
+      --card-width: 520px;
+      --card-radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: var(--page-bg);
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text-color);
+    }
+
+    .presell {
+      width: 100%;
+      max-width: var(--card-width);
+      overflow: hidden;
+      background: var(--card-bg);
+      border-radius: var(--card-radius);
+      box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+
+    .image-link {
+      display: block;
+      line-height: 0;
+    }
+
+    .hero-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .content {
+      padding: 26px 24px 28px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      color: var(--title-color);
+      font-size: clamp(25px, 5vw, 34px);
+      line-height: 1.2;
+    }
+
+    .cta {
+      display: block;
+      width: 100%;
+      padding: 17px 20px;
+      border-radius: 9px;
+      background: var(--button-bg);
+      color: var(--button-text);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      transition: filter .15s ease, transform .15s ease;
+    }
+
+    .cta:hover {
+      filter: brightness(.94);
+      transform: translateY(-1px);
+    }
+
+    .description {
+      margin: 19px 0 0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 0; background: var(--card-bg); }
+      .presell { border-radius: 0; box-shadow: none; }
+      .content { padding: 23px 20px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       ÁREA DE EDIÇÃO: altere somente os valores desta seção.
+       Não apague as aspas nem as vírgulas.
+       ========================================================= -->
+  <script>
+    const CONFIG = {
+      // Conteúdo da página
+      titulo: "Descubra mais sobre esta oportunidade",
+      textoBotao: "QUERO SABER MAIS",
+      textoAbaixo: "Clique no botão para conhecer todos os detalhes.",
+
+      // Imagem: cole aqui o endereço completo da imagem (URL)
+      imagem: "https://placehold.co/1200x750?text=Coloque+sua+imagem",
+
+      // Três links de destino
+      link1: "https://exemplo.com/oferta-1",
+      link2: "https://exemplo.com/oferta-2",
+      link3: "https://exemplo.com/oferta-3",
+
+      // Cores: você pode usar nomes (white, black) ou códigos (#ffffff)
+      corFundo: "#f4f5f7",
+      corCartao: "#ffffff",
+      corTitulo: "#171717",
+      corTexto: "#555555",
+      corBotao: "#16a34a",
+      corTextoBotao: "#ffffff"
+    };
+  </script>
+
+  <main class="presell">
+    <a id="imageLink" class="image-link" href="#" target="_blank" rel="noopener">
+      <img id="heroImage" class="hero-image" src="" alt="Imagem principal">
+    </a>
+
+    <section class="content">
+      <h1 id="pageTitle"></h1>
+      <a id="mainButton" class="cta" href="#" target="_blank" rel="noopener"></a>
+      <p id="description" class="description"></p>
+    </section>
+  </main>
+
+  <script>
+    // Escolhe um dos três destinos aleatoriamente para esta visita.
+    // A imagem e o botão usam o MESMO destino durante a sessão desta aba.
+    const destinos = [
+      { nome: "Link 1", url: CONFIG.link1.trim() },
+      { nome: "Link 2", url: CONFIG.link2.trim() },
+      { nome: "Link 3", url: CONFIG.link3.trim() }
+    ].filter(item => item.url && !item.url.includes("exemplo.com"));
+
+    if (destinos.length === 0) {
+      console.error("Adicione pelo menos um link válido na área CONFIG.");
+    }
+
+    const escolhido = destinos.length
+      ? destinos[Math.floor(Math.random() * destinos.length)]
+      : { nome: "Sem destino", url: "#" };
+
+    const destinoEscolhido = escolhido.url;
+
+    // Preenche o conteúdo
+    document.title = CONFIG.titulo;
+    document.getElementById("pageTitle").textContent = CONFIG.titulo;
+    document.getElementById("description").textContent = CONFIG.textoAbaixo;
+    document.getElementById("mainButton").textContent = CONFIG.textoBotao;
+    document.getElementById("heroImage").src = CONFIG.imagem;
+
+    // Imagem e botão apontam para o mesmo destino nesta visita
+    const imageLink = document.getElementById("imageLink");
+    const mainButton = document.getElementById("mainButton");
+    imageLink.href = destinoEscolhido;
+    mainButton.href = destinoEscolhido;
+
+    // Registra o clique no Umami antes de seguir para o destino.
+    // O evento informa qual link foi escolhido e onde ocorreu o clique.
+    function registrarClique(event, elemento) {
+      if (destinoEscolhido === "#") {
+        event.preventDefault();
+        return;
+      }
+
+      if (typeof window.umami !== "undefined" && window.umami.track) {
+        event.preventDefault();
+        const urlDestino = destinoEscolhido;
+        Promise.race([
+          window.umami.track("Clique no destino", {
+            link: escolhido.nome,
+            elemento: elemento
+          }),
+          new Promise(resolve => setTimeout(resolve, 350))
+        ]).finally(() => {
+          window.open(urlDestino, "_blank", "noopener");
+        });
+      }
+    }
+
+    imageLink.addEventListener("click", event => registrarClique(event, "imagem"));
+    mainButton.addEventListener("click", event => registrarClique(event, "botao"));
+
+    // Aplica as cores configuradas
+    document.documentElement.style.setProperty("--page-bg", CONFIG.corFundo);
+    document.documentElement.style.setProperty("--card-bg", CONFIG.corCartao);
+    document.documentElement.style.setProperty("--title-color", CONFIG.corTitulo);
+    document.documentElement.style.setProperty("--text-color", CONFIG.corTexto);
+    document.documentElement.style.setProperty("--button-bg", CONFIG.corBotao);
+    document.documentElement.style.setProperty("--button-text", CONFIG.corTextoBotao);
+  </script>
+
+</body>
+</html>
